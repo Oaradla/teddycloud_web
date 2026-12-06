@@ -2103,6 +2103,16 @@
             "unsaved": "{{count}} modification(s) non enregistrée(s)",
             "validation": {
                 "title": "Veuillez d'abord corriger ces problèmes"
+            },
+            "optimizeImages": {
+                "button": "Optimiser les images",
+                "cancel": "Annuler",
+                "close": "Fermer",
+                "done": "{{count}} images réduites : {{before}} → {{after}}",
+                "none": "Aucune image n'est plus grande.",
+                "run": "Réduire {{count}} images",
+                "text": "Les images de custom_img de plus de {{kb}} Ko reçoivent une petite copie (512 pixels au plus, en WebP si le navigateur sait l'écrire) ; les modèles utilisent ensuite la copie. Les originaux restent dans le dossier.",
+                "title": "Optimiser les images des modèles personnalisés"
             }
         },
         "customImages": {

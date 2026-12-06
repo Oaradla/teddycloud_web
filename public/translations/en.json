@@ -2103,6 +2103,16 @@
             "unsaved": "{{count}} unsaved change(s)",
             "validation": {
                 "title": "Please fix these issues first"
+            },
+            "optimizeImages": {
+                "button": "Optimize images",
+                "cancel": "Cancel",
+                "close": "Close",
+                "done": "{{count}} images shrunk: {{before}} → {{after}}",
+                "none": "No picture is bigger than that.",
+                "run": "Shrink {{count}} images",
+                "text": "Pictures in custom_img above {{kb}} KB get a small copy (at most 512 pixels, WebP where the browser can write it); the models then use the copy. The originals stay in the folder.",
+                "title": "Optimize the images of the custom models"
             }
         },
         "customImages": {

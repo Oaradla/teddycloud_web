@@ -23,6 +23,7 @@ import {
 import CustomImagesPanel from "./selectImage/CustomImagesPanel";
 import OriginalImagesPanel from "./selectImage/OriginalImagesPanel";
 import { useOriginalImagesData } from "./selectImage/useOriginalImagesData";
+import { shrinkImage } from "../../../../utils/images/shrinkImage";
 
 const api = new TeddyCloudApi(defaultAPIConfig());
 const { useToken } = theme;
@@ -191,7 +192,12 @@ export const SelectImageModal: React.FC<SelectImageModalProps> = ({
     };
 
     const handleUploadRequest = async (options: any) => {
-        const { file, onSuccess, onError } = options;
+        const { onSuccess, onError } = options;
+        // big photos are scaled down (and become WebP) before they go to teddyCloud
+        const small: File = await shrinkImage(options.file).catch(() => options.file);
+        // a picture of the same name may be used by other tonies: never replace it
+        const name = `${Date.now().toString(36)}-${small.name.replace(/[^\w.-]+/g, "_")}`;
+        const file = new File([small], name, { type: small.type });
         const key = "upload-img-" + Date.now();
         addLoadingNotification(
             key,
@@ -229,7 +235,7 @@ export const SelectImageModal: React.FC<SelectImageModalProps> = ({
                 addNotification(
                     NotificationTypeEnum.Error,
                     t("fileBrowser.upload.uploadedFileFailed"),
-                    t("fileBrowser.upload.uploadFailedForFile", { file: file.name }),
+                    `${t("fileBrowser.upload.uploadFailedForFile", { file: file.name })} ${await response.text()}`,
                     t("fileBrowser.title"),
                 );
                 onError?.(new Error("Upload failed"));

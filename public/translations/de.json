@@ -2103,6 +2103,16 @@
             "unsaved": "{{count}} ungespeicherte Änderung(en)",
             "validation": {
                 "title": "Bitte zuerst diese Probleme beheben"
+            },
+            "optimizeImages": {
+                "button": "Bilder optimieren",
+                "cancel": "Abbrechen",
+                "close": "Schließen",
+                "done": "{{count}} Bilder verkleinert: {{before}} → {{after}}",
+                "none": "Kein Bild ist größer.",
+                "run": "{{count}} Bilder verkleinern",
+                "text": "Bilder in custom_img über {{kb}} KB bekommen eine kleine Kopie (höchstens 512 Pixel, WebP, wo der Browser es schreiben kann); die Modelle nutzen danach die Kopie. Die Originale bleiben im Ordner.",
+                "title": "Bilder der eigenen Modelle optimieren"
             }
         },
         "customImages": {
