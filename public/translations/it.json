@@ -350,6 +350,9 @@
         "attention": "Attenzione!",
         "cancel": "Annulla",
         "confirmDeleteDialog": "Sei sicuro di voler eliminare {{fileToDelete}}?",
+        "confirmDeleteFolderDialog": "Vuoi davvero eliminare la cartella {{fileToDelete}} con tutto il suo contenuto?",
+        "confirmDeleteFoldersNote": "Le cartelle vengono eliminate con tutto il loro contenuto.",
+        "deleteUsedBy": "Questi tonie lo riproducono e perdono il loro contenuto: {{names}}.",
         "confirmDeleteModal": "Conferma eliminazione",
         "confirmMultipleDeleteDialog": "Sei sicuro di voler eliminare le righe selezionate?",
         "createDirectory": {
@@ -526,6 +529,7 @@
             "noRowsSelected": "Nessuna riga selezionata",
             "noRowsSelectedForDeletion": "Nessuna riga selezionata per l'eliminazione",
             "noRowsSelectedForMoving": "Nessuna riga selezionata per lo spostamento",
+            "pathTooLong": "Il percorso \"{{path}}\" è troppo lungo per il server. Usa nomi di cartelle o file più corti.",
             "renaming": "Ridenominazione...",
             "renamingDetails": "Ridenominazione del file \"{{file}}\"...",
             "renamingFailed": "Ridenominazione non riuscita",

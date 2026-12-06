@@ -350,6 +350,9 @@
         "attention": "¡Atención!",
         "cancel": "Cancelar",
         "confirmDeleteDialog": "¿Estás seguro de que quieres eliminar {{fileToDelete}}?",
+        "confirmDeleteFolderDialog": "¿Seguro que quieres borrar la carpeta {{fileToDelete}} con todo su contenido?",
+        "confirmDeleteFoldersNote": "Las carpetas se borran con todo su contenido.",
+        "deleteUsedBy": "Estos tonies lo reproducen y pierden su contenido: {{names}}.",
         "confirmDeleteModal": "Confirmar eliminación",
         "confirmMultipleDeleteDialog": "¿Estás seguro de que quieres eliminar las filas seleccionadas?",
         "createDirectory": {
@@ -526,6 +529,7 @@
             "noRowsSelected": "No se seleccionaron filas",
             "noRowsSelectedForDeletion": "No se seleccionaron filas para eliminar",
             "noRowsSelectedForMoving": "No se seleccionaron filas para mover",
+            "pathTooLong": "La ruta \"{{path}}\" es demasiado larga para el servidor. Usa nombres de carpetas o archivos más cortos.",
             "renaming": "Renombrando...",
             "renamingDetails": "Renombrando archivo \"{{file}}\"...",
             "renamingFailed": "Error al renombrar",

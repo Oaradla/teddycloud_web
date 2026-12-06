@@ -350,6 +350,9 @@
         "attention": "Uwaga!",
         "cancel": "Anuluj",
         "confirmDeleteDialog": "Czy na pewno chcesz usunąć {{fileToDelete}}?",
+        "confirmDeleteFolderDialog": "Czy na pewno usunąć folder {{fileToDelete}} wraz z całą zawartością?",
+        "confirmDeleteFoldersNote": "Foldery są usuwane wraz z całą zawartością.",
+        "deleteUsedBy": "Te tonie to odtwarzają i stracą swoją zawartość: {{names}}.",
         "confirmDeleteModal": "Potwierdź usunięcie",
         "confirmMultipleDeleteDialog": "Czy na pewno chcesz usunąć zaznaczone wiersze?",
         "createDirectory": {
@@ -526,6 +529,7 @@
             "noRowsSelected": "Nie zaznaczono żadnych wierszy",
             "noRowsSelectedForDeletion": "Nie zaznaczono żadnych wierszy do usunięcia",
             "noRowsSelectedForMoving": "Nie zaznaczono żadnych wierszy do przeniesienia",
+            "pathTooLong": "Ścieżka \"{{path}}\" jest za długa dla serwera. Użyj krótszych nazw folderów lub plików.",
             "renaming": "Zmienianie nazwy...",
             "renamingDetails": "Zmienianie nazwy pliku \"{{file}}\"...",
             "renamingFailed": "Zmiana nazwy nie powiodła się",

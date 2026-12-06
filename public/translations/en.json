@@ -350,6 +350,9 @@
         "attention": "Please note!",
         "cancel": "Cancel",
         "confirmDeleteDialog": "Are you sure you want to delete {{fileToDelete}}?",
+        "confirmDeleteFolderDialog": "Are you sure you want to delete the folder {{fileToDelete}} with everything in it?",
+        "confirmDeleteFoldersNote": "Folders are deleted with everything in them.",
+        "deleteUsedBy": "These tonies play it and lose their content: {{names}}.",
         "confirmDeleteModal": "Confirm delete",
         "confirmMultipleDeleteDialog": "Are you sure you want to delete the selected rows?",
         "createDirectory": {
@@ -526,6 +529,7 @@
             "noRowsSelected": "No rows selected",
             "noRowsSelectedForDeletion": "No rows selected for deletion",
             "noRowsSelectedForMoving": "No rows selected for moving",
+            "pathTooLong": "The path \"{{path}}\" is too long for the server. Please use shorter folder or file names.",
             "renaming": "Renaming...",
             "renamingDetails": "Renaming file \"{{file}}\"...",
             "renamingFailed": "Renaming failed",

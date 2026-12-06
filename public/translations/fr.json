@@ -350,6 +350,9 @@
         "attention": "Veuillez noter !",
         "cancel": "Annuler",
         "confirmDeleteDialog": "Êtes-vous sûr de vouloir supprimer {{fileToDelete}}?",
+        "confirmDeleteFolderDialog": "Voulez-vous vraiment supprimer le dossier {{fileToDelete}} avec tout son contenu ?",
+        "confirmDeleteFoldersNote": "Les dossiers sont supprimés avec tout leur contenu.",
+        "deleteUsedBy": "Ces tonies le lisent et perdent leur contenu : {{names}}.",
         "confirmDeleteModal": "Confirmer la suppression",
         "confirmMultipleDeleteDialog": "Êtes-vous sûr de vouloir supprimer les lignes sélectionnées ?",
         "createDirectory": {
@@ -526,6 +529,7 @@
             "noRowsSelected": "Aucune ligne sélectionnée",
             "noRowsSelectedForDeletion": "Aucune ligne sélectionnée pour suppression",
             "noRowsSelectedForMoving": "Aucune ligne sélectionnée pour déplacement",
+            "pathTooLong": "Le chemin « {{path}} » est trop long pour le serveur. Utilisez des noms de dossiers ou de fichiers plus courts.",
             "renaming": "Renommage en cours...",
             "renamingDetails": "Renommage du fichier \"{{file}}\"...",
             "renamingFailed": "Échec du renommage",

@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { Key } from "antd/es/table/interface";
 import { useTranslation } from "react-i18next";
 
@@ -56,13 +56,64 @@ const DeleteFilesModal: React.FC<DeleteFilesModalProps> = ({
 }) => {
     const { t } = useTranslation();
     const { addNotification, addLoadingNotification, closeLoadingNotification } = useTeddyCloud();
+    // tonies that play what is deleted
+    const [users, setUsers] = useState<string[]>([]);
 
-    const deleteFile = async (filePath: string, apiCall: string, flagMultiple?: boolean) => {
+    const selectedFilePaths = () =>
+        selectedRowKeys.flatMap((rowName) => {
+            const file =
+                files.find((f) => f.name === rowName) ||
+                files.find((f) => "fullPath" in f && f.fullPath === rowName);
+            if (!file) return [];
+            return [
+                path
+                    ? decodeURIComponent(path) + "/" + file.name
+                    : "fullPath" in file
+                      ? "" + file.fullPath
+                      : "/" + file.name,
+            ];
+        });
+
+    useEffect(() => {
+        setUsers([]);
+        if (special !== "library" || (!singleOpen && !multipleOpen)) return;
+        const paths = (singleOpen ? [deletePath] : selectedFilePaths()).map((p) =>
+            p.replace(/^\/+/, ""),
+        );
+        let current = true;
+        api.apiGetTagIndexMergedAllOverlays(true)
+            .then((tonies) => {
+                const names = tonies
+                    .filter((tonie) => {
+                        const source = tonie.source?.startsWith("lib://")
+                            ? tonie.source.slice(6)
+                            : "";
+                        return paths.some((p) => source === p || source.startsWith(p + "/"));
+                    })
+                    .map((tonie) => tonie.tonieInfo?.series || tonie.ruid);
+                if (current) setUsers([...new Set(names)]);
+            })
+            .catch(() => undefined);
+        return () => {
+            current = false;
+        };
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [singleOpen, multipleOpen]);
+
+    const usedByNote = users.length
+        ? " " + t("fileBrowser.deleteUsedBy", { names: users.join(", ") })
+        : "";
+
+    /** step: "2/5" when one of several files is deleted */
+    const deleteFile = async (filePath: string, apiCall: string, step?: string) => {
         const key = "deletingFiles";
+        const flagMultiple = !!step;
 
         addLoadingNotification(
             key,
-            t("fileBrowser.messages.deleting"),
+            step
+                ? `${t("fileBrowser.messages.deleting")} ${step}`
+                : t("fileBrowser.messages.deleting"),
             t("fileBrowser.messages.deletingDetails", {
                 file: filePath,
             }),
@@ -116,9 +167,10 @@ const DeleteFilesModal: React.FC<DeleteFilesModalProps> = ({
             onCloseSingle();
             return;
         }
+        // the loading notification shows the progress, the dialog need not wait
+        onCloseSingle();
         await deleteFile(deletePath, deleteApiCall);
         setRebuildList((prev) => !prev);
-        onCloseSingle();
     };
 
     const handleConfirmMultipleDelete = async () => {
@@ -139,31 +191,40 @@ const DeleteFilesModal: React.FC<DeleteFilesModalProps> = ({
             t("fileBrowser.messages.deleting"),
         );
 
-        for (const rowName of selectedRowKeys) {
+        const apiCall = "?special=" + special + (overlay ? `&overlay=${overlay}` : "");
+        const filePaths = selectedRowKeys.flatMap((rowName) => {
             const file =
                 files.find((f) => f.name === rowName) ||
                 files.find((f) => "fullPath" in f && f.fullPath === rowName);
-            if (file) {
-                const filePath = path
-                    ? decodeURIComponent(path) + "/" + file.name
-                    : "fullPath" in file
-                      ? "" + file.fullPath
-                      : "/" + file.name;
-                const apiCall = "?special=" + special + (overlay ? `&overlay=${overlay}` : "");
-                await deleteFile(filePath, apiCall, true);
+            if (!file) {
+                return [];
             }
+            return path
+                ? decodeURIComponent(path) + "/" + file.name
+                : "fullPath" in file
+                  ? "" + file.fullPath
+                  : "/" + file.name;
+        });
+        onCloseMultiple();
+        for (const [i, filePath] of filePaths.entries()) {
+            await deleteFile(filePath, apiCall, `${i + 1}/${filePaths.length}`);
         }
 
         closeLoadingNotification(key);
         setRebuildList((prev) => !prev);
         setSelectedRowKeys([]);
-        onCloseMultiple();
     };
 
     const handleCancelDelete = () => {
         onCloseSingle();
         onCloseMultiple();
     };
+
+    // a folder goes with everything in it: say so
+    const isFolder = (name: string | null) =>
+        !!name &&
+        files.some((f) => (f.name === name || ("fullPath" in f && f.fullPath === name)) && f.isDir);
+    const foldersSelected = selectedRowKeys.some((key) => isFolder(key.toString()));
 
     return (
         <>
@@ -172,7 +233,11 @@ const DeleteFilesModal: React.FC<DeleteFilesModalProps> = ({
                 open={singleOpen}
                 okText={t("fileBrowser.delete")}
                 cancelText={t("fileBrowser.cancel")}
-                content={t("fileBrowser.confirmDeleteDialog", { fileToDelete })}
+                content={
+                    isFolder(fileToDelete)
+                        ? t("fileBrowser.confirmDeleteFolderDialog", { fileToDelete }) + usedByNote
+                        : t("fileBrowser.confirmDeleteDialog", { fileToDelete }) + usedByNote
+                }
                 handleOk={handleConfirmSingleDelete}
                 handleCancel={handleCancelDelete}
             />
@@ -181,7 +246,11 @@ const DeleteFilesModal: React.FC<DeleteFilesModalProps> = ({
                 open={multipleOpen}
                 okText={t("fileBrowser.delete")}
                 cancelText={t("fileBrowser.cancel")}
-                content={t("fileBrowser.confirmMultipleDeleteDialog")}
+                content={
+                    t("fileBrowser.confirmMultipleDeleteDialog") +
+                    (foldersSelected ? " " + t("fileBrowser.confirmDeleteFoldersNote") : "") +
+                    usedByNote
+                }
                 contentDetails={
                     <ul style={{ maxHeight: "calc(1.5em * 5)", overflowY: "auto" }}>
                         {selectedRowKeys.map((key, index) => (

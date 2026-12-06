@@ -350,6 +350,9 @@
         "attention": "Bitte beachte!",
         "cancel": "Cancel",
         "confirmDeleteDialog": "Möchtest du die Datei {{fileToDelete}} wirklich löschen?",
+        "confirmDeleteFolderDialog": "Möchtest du den Ordner {{fileToDelete}} mit seinem gesamten Inhalt wirklich löschen?",
+        "confirmDeleteFoldersNote": "Ordner werden mit ihrem gesamten Inhalt gelöscht.",
+        "deleteUsedBy": "Diese Tonies spielen es ab und verlieren ihren Inhalt: {{names}}.",
         "confirmDeleteModal": "Bestätige Löschvorgang",
         "confirmMultipleDeleteDialog": "Möchtest du die markierten Zeilen wirklich löschen?",
         "createDirectory": {
@@ -526,6 +529,7 @@
             "noRowsSelected": "Keine Zeilen ausgewählt",
             "noRowsSelectedForDeletion": "Keine Zeilen zum Löschen ausgewählt",
             "noRowsSelectedForMoving": "Keine Zeilen zum Verschieben ausgewählt",
+            "pathTooLong": "Der Pfad \"{{path}}\" ist für den Server zu lang. Bitte kürzere Ordner- oder Dateinamen verwenden.",
             "renaming": "Benenne um...",
             "renamingDetails": "Benenne Datei \"{{file}}\" um...",
             "renamingFailed": "Umbenennen fehlgeschlagen",
