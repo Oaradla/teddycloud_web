@@ -92,7 +92,7 @@ This keeps all relevant code physically close, reduces duplication, and maintain
 
 This architecture represents the intended structure of the frontend; however, due to legacy code and ongoing migration efforts, not all parts of the project fully adhere to it yet.
 
-If you encounter areas that are not yet aligned with this architecture or appear messy, please feel free to clean them up as part of ongoing improvements.
+If you encounter areas that are not yet aligned with this architecture or appear messy, please clean them up in a separate pull request.
 
 ---
 
@@ -231,7 +231,7 @@ All changes must be added to the central `CHANGELOG.md` file.
 Whenever you implement a change, add a new entry under the correct version.
 If the next version does not yet exist in the changelog, create a new version block and append your changes there.
 Reference related GitHub issues or pull requests whenever possible.
-Pull requests are checked by the GitHub Actions workflow `.github/workflows/changelog-check.yml`.
+Pull requests are checked by the GitHub Actions workflow `.github/workflows/changelog-check.yaml`.
 The workflow verifies that `CHANGELOG.md` was changed and that at least one new changelog entry was added.
 
 ---
@@ -290,7 +290,7 @@ Always use `t("...")` instead of hard-coded text.
 - Additional languages are optional to maintain. Missing translations in these languages are allowed, but contributions are welcome.
 - Use meaningful, structured keys (e.g. `settings.notifications.title`, `tonies.encoder.uploadHint`).
 - Avoid inline strings in JSX, especially in pages and reusable components.
-- Run `npm run translation:check` before opening a pull request.
+- Run `npm run check:translations` before opening a pull request.
 
 ---
 
@@ -472,7 +472,7 @@ The CI workflow runs the same formatting check (and additionally a production bu
 Before opening a pull request, run:
 
 ```shell
-npm run translation:check
+npm run check:translations
 ```
 
 The check uses English (`en`) as the reference language. English (`en`), German (`de`), French (`fr`) and Spanish (`es`) are actively maintained and must contain all required translation keys.
@@ -533,12 +533,12 @@ npm run format
 
 Then commit the formatted files.
 
-### `npm run translation:check`
+### `npm run check:translations`
 
 Checks the translation files and statically used translation keys.
 
 ```shell
-npm run translation:check
+npm run check:translations
 ```
 
 English (`en`) is used as the reference language. German (`de`), French (`fr`) and Spanish (`es`) are actively maintained and must contain all required translation keys.
